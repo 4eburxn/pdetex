@@ -1,0 +1,158 @@
+Введем \emph{однородное волновое уравнение}(ОВУ):
+\begin{equation}
+  u_{tt} = a^2\Delta u,\qquad x=(x_1,\dots,x_n)\in \mathbb R^n,\,t>0\tag{$1.0$} 
+\end{equation}
+\begin{equation}
+  u|_{t=0}=u_0(x),\;u_t|_{t=0}=u_1(x),\qquad x\in \mathbb R^n\tag{$2$} 
+\end{equation}
+Или, иначе,\\
+$$\displaystyle Lu=u_{tt} - a^2\Delta u$$
+где $L=\frac{\partial^2}{\partial t^2}-a^2\Delta$,\quad $\Delta$ -- лапласиан.
+$$ u=u(x,t)\in C^2(t>0)\land C^1(t\ge0),\qquad\qquad u_0(x)\in C^3(\mathbb R^n),\;u_1(x)\in C^2(\mathbb R^n),\quad n\ge 2 $$
+Вспоминаем ДУЧП2ПЛОСП:\\
+$\displaystyle \sum\limits_{i,j=1}^n a_{ij}(x)\frac{\partial^2 u}{\partial x_i \partial x_j}
+  +\Phi(x,u,\mathrm{grad}u)=0$, для него:\\
+  $\displaystyle \sum\limits_{i,j=1}^n a_{ij}(x)\frac{\partial \omega}{\partial x_i}\frac{\partial \omega}{\partial x_j}=0$ --- харакстерестическое уравнение, а $\omega(x)=0,\,\mathrm{grad}w\ne0$ --- характеристика.
+\begin{definition}[Характерестическое уравнение и характеристики ОВУ.]
+  Уравнение $(\omega_t)^2-a^2\sum\limits_{i=1}^n\left(\frac{\partial\omega}{\partial x_i}\right)^2=0$ называется \emph{характерестическим} для ОВУ $(1.0)$\\
+  Характеристикой для ОВУ $(1.0)$ является:\\
+  $\displaystyle \omega(x,t)=a^2(t-t_0)^2-\sum\limits_{i=1}^n(x_i-x_i^{(0)})^2=0$ --- \emph{характеристический конус} с вершиной в точке $(x^{(0)},t_0).$\\
+\end{definition}
+$Q_+=\{(x,t):\;|x-x^{(0)}|<a(t_0-t),\,t>t_0\}$ -- будущий световой конус.\\
+$Q_-=\{(x,t):\;|x-x^{(0)}|<a(t-t_0),\,t>t_0\}$ -- будущий световой конус.\\
+Фиксируем точку $(x^{(0)},t)$ в $\mathbb R^{n+1}$, $t>0$ и рассмотрим $Q=\{(x,t):\;|x-x^{(0)}|<a(t_0-t),\,t>t_0\}$. \\
+Выберем $\tau\in[0,t_0]$ и обозначим:\\
+$D_\tau = \{(x,t):\; t=\tau,|x-x^{(0)}|<a(t_0-\tau)\}$ --- сечение конуса $Q$ гиперплоскостью $t=\tau$.\\
+$Q_\tau = \{(x,t):\; 0<t<\tau,|x-x^{(0)}|<a(t_0-t)\}$ --- усеченный конус.\\
+%FIXME ТУТ СТРОИМ БОЛЬШОЙ ЧУРЧХэЛЛА. КАРТИИИИНКА!!
+$S_\tau = \{(x,t):\; 0<t<\tau,|x-x^{(0)}|=a(t_0-t)\}$ --- боковая поверхность $Q_\tau$.
+
+Обозначим:
+\begin{equation}
+  E_\tau=\int\limits_{D_\tau}\left(\frac{u_t^2}2+\frac{a^2}2\sum\limits_{i=1}^n\left(\frac{\partial u}{\partial x_i}\right)^2\right)\mathrm dx\tag*{--- интегралл энергии}
+\end{equation}
+где $\displaystyle\omega(x,t)=\frac12u_t^2+\frac{a^2}2\sum\limits_{i=1}^n\left(\frac{\partial u}{\partial x_i}\right)^2$ --- \emph{плотность энергии.}
+
+\begin{lemma}[Энергетическое неравенство]
+  Пусть функция $u(x,t)\in C^2(Q_\tau)\land C^1(\overline Q_\tau)$ удовлетворяет ОВУ $(1.0)$ в $Q\tau$ и Н.У. $(2)$ в $\overline D_0$(основание усеченного конуса).\\
+  Тогда $E(\tau)<E(0),\;0\le \tau<t_0$ -- энергетическое неравентсво.
+\end{lemma}
+\begin{theorem}[``Единственности'']
+  Если в усеченном конусе $Q_\tau$ существует решение $u(x,t)\in C^2(Q_\tau)\land C^1(\overline Q_\tau)$ ОВУ $(1.0),\,(2)$, то оно единственно.
+\end{theorem}
+\textbf{Следстиве 1:} если существует решение $u(x,t)\in C^2(t>0)\land C^1(t\ge0)$ в $\mathbb R^{n+1}$ ОВУ $(1.0),\,(2)$, $u_0(x)\in C^3(\mathbb R^n),\; u_1(x)\in C^2(\mathbb R^n),$, то оно единственно, поскольку оноединственно в $\forall Q_\tau$.
+
+\textbf{Следстиве 2:} решение $u(x,t)\in C^2(t>0)\land C^1(t\ge0)$  ОВУ $(1.0),\,(2)$ однозначно определится Н.У. в области $D_0$(далее $\overline D_0$) -- \emph{область зависимости точки $(x^{(0)},t_0)$}.
+
+\subsection{Волновое уравнение в $\mathbb R^3$. Задача Коши. Теорема единственности. Формула Киргофа. Принцип Гюйгенса.}
+
+\begin{equation}
+  \frac{\partial^2 u}{\partial t^2} =a^2\Delta u+f(x,t),\qquad x=(x_1,x_2,x_3)\in \mathbb{R}^3,\;t>0
+  \tag{$1.f$}
+\end{equation}
+\begin{equation}
+  u|_{t=0}=u_0(x), u_t|_{t=0},\qquad x\in\mathbb R^3
+  \tag{$2$}
+\end{equation}
+$$ u(x,t)\in C^2(t>0)\land C^2(t\ge0),\quad f(x,t)\in C^2(t\ge0),\quad 
+   u_0(x)\in C^3(\mathbb R^3),\;u_1(x)\in C^2(\mathbb R^3) $$ % FIXME ограничения на u(x,t)
+\begin{theorem}[``Существования и единственности'']
+  Решение задачи Коши $(1.f),\,(2)$ для волнового уравнения существует и единственно в расматриваемом классе функций и представляется формулой Кирхгофа(Ф.К.$f$).
+\end{theorem}
+\begin{equation}
+  u(x,t) = \frac1{4\pi a^2}\iiint\limits_{|y-x|\le at}f(y,t-frac{|y-x|}{a})\frac{\mathrm dy}{|y-x|}+
+  \frac{1}{4\pi a^2t}\iint\limits_{|y-x|=at}u_1(y)\mathrm dS_y+\frac{\partial}{\partial t}\left[\frac{1}{4\pi a^2t}\iint\limits_{|y-x|=at}u_0(y)\mathrm dS_y\right]
+  \tag{Ф.К.$f$}
+\end{equation} %FIXME сделать перенос строки пока лень + картинка
+
+\emph{\textbf{Физический смысл:}} 
+$$ \Delta u=\frac1{a^2}\frac{\partial^2 u}{\partial t^2}-c\tilde \rho(x,t) $$
+где $\displaystyle \tilde \rho(x,t)=\frac1{4\pi a}f(x,t),\quad c=4\pi$.\\
+Тогда, при $a\rightarrow \infty$:\\
+$\displaystyle\Delta u=4\pi\rho(x)$ -- уравнение Пуассона для электростатического потенциала $u(x),\,\rho(x)$ -- плотность электрического заряда.\\
+При этом:
+\begin{equation}
+  u(x,t)=\frac1{4\pi a^2}\iiint\limits_{|y-x|\le at}\frac{f(y,t-\frac{|y-x|}a)}{|y-x|}\mathrm dy
+  \xrightarrow[a\rightarrow\infty]{}u(x)=\iiint\limits_{\mathrm{FIXME}}\frac{\rho(y)}{|y-x|\mathrm dy}
+  \tag*{--- объемный потенциал}
+\end{equation}%FIXME
+
+\begin{lemma}[``Принцип Дюамеля(лемма №1)'']
+  Пусть функция $u(x,t,\tau)\,\forall\tau\ge0$ является решением ОВУ 
+  \begin{equation}
+    u_{tt}=a^2\Delta u,\qquad x\in\mathbb R^nn,\,t>\tau
+  \tag{1.0}
+  \end{equation}
+  и НУ вида
+  \begin{equation}
+    u|_{t=\tau}=0,\; u_t|_{t=\tau}=f(x,\tau),\qquad x\in\mathbb R^n
+  \tag{2.f}
+  \end{equation}
+  Тогда функция $\displaystyle v(x,t)=\int\limits_o^t u(x,t,\tau)\mathrm d\tau$ является решением волнового уравнения
+  \begin{equation}
+    v_{tt}=a^2\Delta v+f(x,t),\;x\in \mathbb R,\,t>0
+    \tag{$1.f$}
+  \end{equation}
+  \begin{equation}
+    v|_{t=0}=v_t|_{t=0}=0,\qquad x\in\mathbb R^n
+    \tag{$2.0$}
+  \end{equation}
+  Тогда в $\mathbb R^3$
+\end{lemma}
+\begin{align*}
+ u(x,t)&= \frac{1}{4\pi a^2}\iiint\limits_{|y-x|\le at}
+           \frac{f(y,t-\frac{|y-x|}{a})}{|y-x|}\,\mathrm dy = \\
+       &= \frac1{4\pi a^2}\int\limits_0^a\mathrm d\tau\iint\limits_{|y-x|=r}\
+          \frac{f(y,t-\frac ra)}{r}\mathrm dS_y=\
+          \left<\begin{array}{c}
+              \tau=t-\frac ra \\
+              r=a(t-\tau) \\
+              \mathrm dr=-a\mathrm d\tau
+            \end{array}\right>=\\
+       &= \frac1{4\pi a^2}\int\limits_t^0(-a)\mathrm d\tau\frac1{a(t-\tau)}\iint\limits_{|y-x|=a(t-\tau)}\
+          f(y,\tau)\mathrm dS_y=\\
+       &= \frac1{4\pi a^2}\int\limits^t_0\frac{\mathrm d\tau}{t-\tau}\iint\limits_{|y-x|=a(t-\tau)}\
+          f(y,\tau)\mathrm dS_y=\
+          \frac1{4\pi a^2}\int\limits^t_0\mathrm d\tau\iint\limits_{|y-x|=a(t-\tau)}\
+          f(y,\tau)\mathrm dS_y
+\end{align*} %FIXME %$# из под коня, я не понял, что за стрелочки + отступы размером с китай
+Т.е решение задачи Коши ОВУ $u(x,t):u_{tt}=a^2\Delta u,\;\, x \in \mathbb R^3,\,t>0$,\\
+с НУ: $ u|_{t=\tau}=0,\; u_t|_{t=\tau}=u_1(x),\quad x\in\mathbb R^n$ имеет вид:
+$$ u(x,t)=\frac1{4\pi a^2t}\iint\limits_{|y-x|=at}u_1(y)\mathrm dS_y $$
+
+\begin{lemma}[``Принцип Дюамеля(лемма №2)'']
+  Пусть функция $u(x,t)$ является решением ОВУ
+    \begin{equation}
+    u_{tt}=a^2\Delta u,\qquad x\in\mathbb R^n,\,t>\tau
+  \tag{1.0}
+  \end{equation}
+  и НУ вида
+  \begin{equation}
+    u|_{t=0}=\phi(x),\; u_t|_{t=0}=0,\qquad x\in\mathbb R^n
+  \tag{2}
+  \end{equation}
+  Тогда функция $\displaystyle v(x,t)=\int\limits_o^t u(x,\tau)\mathrm d\tau$ является решением однородного волнового уравнения
+  \begin{equation}
+    v_{tt}=a^2\Delta v,\;x\in \mathbb R,\,t>0
+    \tag{$1.0$} %FIXME тоже 1.0?
+  \end{equation}
+  \begin{equation}
+    v|_{t=0}=0,\;v_t|_{t=0}=\phi(x),\qquad x\in\mathbb R^n
+    \tag{$2^*$}
+  \end{equation}
+\end{lemma}
+\begin{proof}
+  Докажем это:
+  $$v(x,0)=\int\limits^0_0u(x,\tau)\mathrm d\tau=0$$
+  $$ v_t(x,t)=u(x,t),\;v_t(x,0)=\phi(x)\Longrightarrow $$
+  $$
+    v_{tt}=u_t=\int\limits_0^tu_{tt}(x,\tau)\mathrm d\tau=\int\limits_0^ta^2\Delta u(x,\tau)\mathrm d\tau=\
+    a^2\Delta v
+  $$
+\end{proof}
+
+\textbf{Следствие:} если $\displaystyle v(x,t)=\frac1{4\pi a^2t}\iint\limits_{|y-x|=at}\phi(y)\mathrm dS_y$, то\\
+$\displaystyle
+  u(x,t)=\frac{\partial}{\partial t}v(x,t)=\frac{\partial}{\partial t}\
+  \left[\frac1{4\pi a^2r}\iint\limits_{|y-x|=at}\phi(y)\mathrm dS_y\right] 
+$

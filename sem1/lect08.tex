@@ -1,0 +1,97 @@
+\begin{proof}
+  Пусть $\tilde u(x,t)$ и $\hat u(x,t)$ -- решения поставленной задачи, тогда
+  $$ 
+    E(t)=\int^l_0\left[\frac{f}{2}\left(\frac{\partial u}{\partial t}\right)^2
+    +\frac{T}{2}\left(\frac{\partial u}{\partial x}\right)^2\right]\mathrm{d}x=\mathrm{const}
+  $$
+  и функция $u(x,t) =\tilde u(x,t)-\hat u(x,t)$ -- является решением смешанной задачи для УКС длинны l, закрепленной на концах, удовлетворяющая ОНУ:
+  \begin{equation}
+    Lu=\rho u_{tt}-Tu_{xx} = 0,\qquad x\in(0,l),\;t>0 \tag{1.0}
+  \end{equation}
+  \begin{align*}
+    \textbf{НУ: } \quad   & u|_{t=0}=u_t|_{t=0}=0,\quad x \in [0,l] \tag{2.0}          \\
+    \textbf{ОГУ1Т: } \quad & u|_{x=0}= u|_{x=l}=0,\quad t \ge 0 \tag{3.1.0}              \\
+  \end{align*}
+  Но $u_{t=0}(x)=u_t(x)\equiv0\,\Longrightarrow\,E(0)=0$, т.е. $E(t)\equiv 0,\, t\ge0$.\\
+  Следовательно, $u_t\equiv 0$ и $u_x\equiv 0,\, x\in (0,l),\, t\ge0$.\\
+  Следовательно, $u(x,t)\equiv C=\mathrm{const}$.\\
+  Но $u(x,0)=0\,\Longrightarrow\,C=0\,\Longrightarrow\,u(xmt)\equiv0,\;x\in[0,l],\,t\ge0$\\
+  Таким образом $\tilde u(x,t)=\hat u(x,t)$
+\end{proof}
+\subsection{Энергетическое неравентсво}
+В поставленной задаче:
+$$
+  0=\frac{\partial u}{\partial t}Lu=\rho\frac{\partial u}{\partial t}
+    \frac{\partial^2 u}{\partial t^2} - T\frac{\partial u}{\partial t}
+    \frac{\partial^2 u}{\partial x^2}=
+    \frac{\partial }{\partial t}\left[\frac \rho2\left(\frac{\partial u}{\partial t}\right)^2 - \frac T2\left(\frac{\partial u}{\partial t}\right)^2\right] - \frac\partial{\partial x}\left( T\frac{\partial u}{\partial x}\frac{\partial u}{\partial t} \right)=
+    \frac{\partial \omega(x,t)}{\partial t}-\frac\partial{\partial x}\left( T\frac{\partial u}{\partial x}\frac{\partial u}{\partial t} \right)
+$$
+Таким образом из $(1)$ получаем:
+\begin{equation}
+  \frac{\partial \omega}{\partial t}-\frac\partial{\partial x}\left( T\frac{\partial u}{\partial x}\frac{\partial u}{\partial t} \right)=0\tag{1.D}
+\end{equation}
+где $\displaystyle\dot\omega = \frac12\left[\rho\left(\frac{\partial u}{\partial t}\right)^2 - T\left(\frac{\partial u}{\partial t}\right)^2\right]$
+\begin{note}
+  В случае смешанной задачи для ОУКС длинны $l$, закрепленной на концах из уравнения $(1.D)$ получаем интегралл энергии.
+\end{note}
+Итак, фиксируем точку $M(x_0,t_0)$ в фазовой плоскости.\\%FIXME КАРТИНКААААА
+Рассмотрим характерестический треугольник $MPQ$.\\
+Рассмотрим разделение характеререстического треугольника $MPQ$ горизонтальной прямой $t=\tau,\;0\le\tau\le t_0$.\\
+Получим трапецию --- $PQRS = D_\tau=\{(x,t):\;x_0-at_0+at<x<x_0+at_0-at,\,0<t<\tau\}$\\
+Рассмотрим интегралл:
+\begin{align*}
+  0=&\iint\limits_{D_\tau} \left[ \frac{\partial\omega}{\partial t}
+  - \frac{\partial}{\partial x}\left(T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)\right]\mathrm{d}x\mathrm{t} = \text{\vwave[3ex] формула Грина \vwave[3ex]}= \\
+   =&-\ointctrclockwise\limits_{\partial D_\tau}\left(T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)\mathrm{d}t+\omega\mathrm{d}x= \
+    -\ointctrclockwise\limits_{\partial D_\tau}\left(\omega, T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)^T\vec l\mathrm{d}s=\\
+   =&-\int\limits_{PQ}\omega\mathrm d x+\int\limits_{SR}\omega\mathrm d x-\
+    \int\limits_{QR}\left(\omega, T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)
+    \begin{pmatrix} -a \\ 1 \end{pmatrix}\frac{\mathrm{d}s}{\sqrt{a^2+1}} -\
+    \int\limits_{SP}\left(\omega, T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)
+    \begin{pmatrix} -a \\ -1 \end{pmatrix}\frac{\mathrm{d}s}{\sqrt{a^2+1}}=\\
+   =&-E(0)+E(\tau)-\
+    \int\limits_{QR}\left(\omega, T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)
+    \begin{pmatrix} -a \\ 1 \end{pmatrix}\frac{\mathrm{d}s}{\sqrt{a^2+1}} -\
+    \int\limits_{SP}\left(\omega, T\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right)
+    \begin{pmatrix} -a \\ -1 \end{pmatrix}\frac{\mathrm{d}s}{\sqrt{a^2+1}}=\\
+   =&E(\tau)-E(0)+\
+   \frac{\rho}{\sqrt{a^2+1}}\int\limits_{QR}\left[\frac a2\left(\frac{\partial u}{\partial t}\right)^2+
+   \frac{a^3}{2}\left(\frac{\partial u}{\partial x}\right)^2+a^2\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right]\mathrm{d}s +
+\end{align*}\\
+\hspace*{\fill} $\displaystyle +\frac{\rho}{\sqrt{a^2+1}}\int\limits_{SP}\left[\frac a2\left(\frac{\partial u}{\partial t}\right)^2+
+   \frac{a^3}{2}\left(\frac{\partial u}{\partial x}\right)^2+a^2\frac{\partial u}{\partial t}\frac{\partial u}{\partial x}\right]\mathrm{d}s\qquad\Longrightarrow$
+$\displaystyle\Longrightarrow\quad E(0)-E(\tau)=\frac{\rho a}{2\sqrt{a^2+1}}\left[\;\int\limits_{QR}\left(\frac{\partial u}{\partial t}-a\frac{\partial u}{\partial x}\right)^2\mathrm ds
+     +\int\limits_{SP}\left(\frac{\partial u}{\partial t}-a\frac{\partial u}{\partial x}\right)^2\mathrm ds\;\right]>0 \quad\Longrightarrow\quad$получаем энергетическое неравенство:
+\begin{equation}
+  E(\tau)\le E(0)\quad\forall \tau:\,0<\tau<t_0 \tag{$1e$}
+\end{equation}
+\begin{theorem}[``Единственность решения'']
+  Если в замыкании трапеции $PQRS$ -- $\overline D_\tau$ существует решение задачи Коши для ОУКБС $(1,0),\,(2)$ в классе $C^2(D_\tau) \land C^1(\overline D_\tau)$ то оно единственно.
+\end{theorem}
+\begin{proof}
+  Допустим, что существует два решения $\tilde u(x,t)$ и $\hat u(x,t)$ поставленной задачи в $\overline D_\tau$.\\
+  Тогда функция $u(x,t)=\tilde u(x,t)-\hat u(x,t)$ указанного класса также является решением задачи Коши для ОУКБС $(1,0),\,(2)$ в $\overline D_\tau$ с нулевыми начальными условиями.\\
+  В силу $\displaystyle (1,e)\quad \forall 0\ge t\ge \tau,\; \tau \in[0,t_0] \;\hookrightarrow\; 
+  E(t)\le E(0)=0\rightarrow E(t)=0 $ и $\displaystyle\frac{\partial u}{\partial t}=\frac{\partial u}{\partial x}=0,
+  \;(x,t)\in \overline D_\tau$, то есть $u(x,t)=\mathrm{const}$ в $D_\tau$. Но $u(x,0)=0\;\Longrightarrow\;u(x,t)\equiv0$ в $\overline D_\tau$, и таким образом $\tilde u(x,t)\equiv \hat u(x,t)$.
+\end{proof}
+\begin{theorem}[``Единственность решения задачи Коши для ОУКБС'']
+  Если существует решение задачи Коши $(1,0),\,(2)$ для ОУКБС в классе $u(x,t)\in C^2(t>0)\land C^1(\ge0)\rightarrow$ оно единственно.
+\end{theorem}
+\begin{note}
+  Решение $u(x,t)$ задачи Коши для ОУКБС однозначно определяется (в точке $M(x_0,t_0)$) начальными условиями на отрезке $PQ = [x_0-at_0,x+at_0]$.\\
+  И вообще решение $u(x,t)$ задачи Коши $(1.0),\,(2)$ во всем характерестическом треугольнике $MPQ$ однозначно определяется начальными условиями на $PQ$.
+\end{note}
+\subsection{Задача Коши для ЛДУЧП2П2НПГТ(на плоскости).}
+%FIXME КАРТИНКААААА!!!УЭЭЭЭЭЭЭ!!ЖАФДВАДФЛЖАЛФЖЫАЛ
+$$ Lu=a\frac{\partial^2 u}{\partial x^2}+2b\frac{\partial^2 u}{\partial x\partial y}+c\frac{\partial^2 u}{\partial y^2}+d(x,y)\frac{\partial u}{\partial x}+e(x,y)\frac{\partial u}{\partial y}+f(x,y)=F(x,y) $$
+\begin{equation}
+  \text{НУ:}\qquad u|_{(x,y)\in \Gamma}=u_0(x,y),\quad u^{'}_n=\left.\frac{\partial u}{\partial n}\right|_{(x,y)\in\Gamma}=u_1(x,y),\; (x,y)\in\Gamma\tag{2}
+\end{equation}
+$$ u(x,y)\in C^2(G)\land C^1(\overline G),\quad a,b,c\in C(\overline G),\quad d,e\in C^1(G),\quad f,F\in C^2(\overline G) $$
+$\Gamma$ -- ориентированная дважды непрерывно дифференцируемая гладкая кривая, $G\in G$.
+\begin{theorem}[``Существования и единстенности'']
+  Если О2НДГК $\Gamma \in G$ ни в одной точке не касается характеристик уравнения $(1.F)$, то решение задачи коши $(1.f),\,(2)$ существует и единственно в $G^*\subset G$, ограниченной характеристиками, проходящими через концы кривой $\Gamma$.
+\end{theorem}
+

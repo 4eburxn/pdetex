@@ -18,6 +18,7 @@
 \renewcommand{\headrulewidth}{0.4pt} % тонкая линия под заголовком
 \setlength{\headwidth}{\paperwidth}
 \fancyheadoffset{0pt}   % или \fancyhfoffset{0pt}
+\usepackage{esint}
 
 \usepackage{hyperref}
 \hypersetup{
@@ -46,6 +47,9 @@
 \newcommand{\DefMark}{%
     \scalebox{2}{\underline{O}}%
 }
+% Волнистая линия
+\usetikzlibrary{decorations.pathmorphing}
+\newcommand{\vwave}[1][1ex]{\tikz[baseline=-0.5ex] \draw[decoration={snake, amplitude=0.2mm, segment length=1.5mm}, decorate] (0,-#1/2) -- (0,#1/2);}
 
 
 % Окружения для часто появляющихся конструкций
@@ -167,8 +171,14 @@
 \section{Лекция 7: Редукция ЗК для УКБС}
 \input{sem1/lect07}
 
+\section{Лекция 8: Продолжение}
+\input{sem1/lect08}
+
 \section{Лекция 9: Задача Гурса}
 \input{sem1/lect09}
+
+\section{Лекция 10: Волновое уравнение в $\mathbb{R}^n$. Задача Коши. Энергетическое неравенство. Теорема единственности.}
+\input{sem1/lect10}
 
 \section{Лекция 11: Волновое уравнение}
 \input{sem1/lect11}
