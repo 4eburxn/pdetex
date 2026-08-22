@@ -157,8 +157,8 @@ arrow(axc, (0, 0), Q, color=ACCENT2, lw=1.8)               # радиус R в �
 axc.plot([Q[0], M[0]], [Q[1], M[1]], color=INK, lw=1.8, zorder=3)   # высота h
 axc.plot(*M, "o", ms=5, color=INK, zorder=5)
 axc.text(M[0] + 0.12, M[1] + 0.14, "$M$", fontsize=15, color=INK)
-axc.text(0.55, -0.72, "$R$", fontsize=15, color=ACCENT2, ha="center")
-axc.text(Q[0] + 0.16, (Q[1] + M[1])/2, "$h$", fontsize=15, color=INK)
+axc.text(0.55, -0.72, "$r$", fontsize=15, color=ACCENT2, ha="center")
+axc.text(Q[0] + 0.16, (Q[1] + M[1])/2, "$z$", fontsize=15, color=INK)
 
 dashed(axc, M3, (0, 0, h))                                 # до оси x3
 
@@ -168,9 +168,9 @@ angle_arc(axc, arc_ph2, r"$\varphi$", (-0.10, -0.60))
 
 axc.set_title("Цилиндрические координаты", fontsize=14, color=INK, pad=10)
 axc.text(2.35, 2.9,
-         "$x_1 = R\\,\\cos\\varphi$\n"
-         "$x_2 = R\\,\\sin\\varphi$\n"
-         "$x_3 = h$",
+         "$x_1 = r\\,\\cos\\varphi$\n"
+         "$x_2 = r\\,\\sin\\varphi$\n"
+         "$x_3 = z$",
          fontsize=15, color=INK, va="top", linespacing=2.0)
 
 plt.savefig("s1l2.png")
